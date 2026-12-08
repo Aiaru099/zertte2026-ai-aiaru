@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алматы қалдықтарын сұрыптауға арналған зияткерлік көмекші</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #e8f5e9; text-align: center; padding: 50px 20px; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 450px; margin: auto; }
+        h2 { color: #2e7d32; margin-bottom: 10px; }
+        p { color: #555; margin-bottom: 20px; }
+        input { width: 85%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
+        button { background-color: #4caf50; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; }
+        button:hover { background-color: #45a049; }
+        #result { margin-top: 25px; font-weight: bold; color: #2e7d32; font-size: 18px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>♻️ Алматы қалдықтарын сұрыптауға арналған зияткерлік көмекші</h2>
+        <p>Қалдықтың атауын енгізіңіз (мысалы: батарея, пластикалық бөтелке)</p>
+        
+        <input type="text" id="wasteInput" placeholder="Қалдықтың атауын жазыңыз...">
+        <br>
+        
+        <button onclick="classifyWaste()">Сұрыптауды анықтау</button>
+        
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function classifyWaste() {
+            var input = document.getElementById("wasteInput").value;
+            var result = document.getElementById("result");
+            
+            if(input === "") {
+                result.innerHTML = "Алдымен қалдықтың атауын енгізіңіз!";
+                return;
+            }
+            
+            if(input.includes("батарея") || input.includes("дәрі") || input.includes("сынап")) {
+                result.innerHTML = "⚠️ " + input + " — <span style='color:red;'>[Қауіпті қалдық]</span> санатына жатады. Қызыл құтыға тастаңыз.";
+            } else if (input.includes("бөтелке") || input.includes("қағаз") || input.includes("пластик")) {
+                result.innerHTML = "✅ " + input + " — <span style='color:blue;'>[Қайта өңделетін қалдық]</span> санатына жатады. Көк құтыға тастаңыз.";
+            } else {
+                result.innerHTML = "🍎 " + input + " — [Басқа/Тағамдық қалдық] санатына жатады.";
+            }
+        }
+    </script>
+</body>
+</html>
